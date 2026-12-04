@@ -1,0 +1,18 @@
+name: Deploy slim site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip slim site into place
+        run: |
+          unzip -o eq-news-slim.zip
+          rm -f eq-news-slim.zip
+          git config user.name "eq-news-mirror"
+          git config user.email "891483383@qq.com"
+          git add -A
+          git commit -m "Slim site: split audio and images out of single HTML" || echo "nothing to commit"
+          git push
